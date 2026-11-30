@@ -7,6 +7,7 @@ import { PixelIcon } from "../PixelIcon";
 import { useServerStatus } from "../ServerStatus";
 import { OfferCard } from "../shop/OfferCard";
 import { RankPlans } from "../shop/RankPlans";
+import { CalendarCards } from "../shop/CalendarCards";
 
 /** Gracze trybu z paska proxy: „2 z 500” (wybrany tryb także z paskiem zapełnienia); tryb „Wkrótce” – plakietka. */
 function Online({ mode, full }: { mode: PickerMode; full: boolean }) {
@@ -186,7 +187,7 @@ export function ModePicker({ modes }: { modes: PickerMode[] }) {
         ) : category.id === "rangi" ? (
           <RankPlans key={`${mode.slug}-rangi`} mode={mode.slug} plans={category.items.map(({ product, perks, href }) => ({ product, perks, href }))} />
         ) : category.id === "kalendarze" ? (
-          <RankPlans key={`${mode.slug}-kalendarze`} mode={mode.slug} items plans={category.items.map(({ product, perks, href, accent }) => ({ product, perks, href, accent }))} />
+          <CalendarCards key={`${mode.slug}-kalendarze`} mode={mode.slug} items={category.items} />
         ) : (
           <div className="offers" key={`${mode.slug}-${category.id}`}>
             {category.items.map((it, i) => (

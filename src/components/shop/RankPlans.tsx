@@ -8,12 +8,11 @@ import type { PublicProduct } from "@/lib/public-catalog";
 import { isValidNick } from "@/lib/validation";
 import { useCart } from "../CartProvider";
 import { PixelIcon } from "../PixelIcon";
-import { ItemArt } from "../ItemArt";
 import { Rich } from "../Rich";
 import { Character3D, type Pose } from "../three/Character3D";
 import { priceParts, useQuickAdd } from "./useQuickAdd";
 
-export type RankPlan = { product: PublicProduct; perks: string[]; href: string; accent?: string };
+export type RankPlan = { product: PublicProduct; perks: string[]; href: string };
 
 // user 27.11: wszystkie postacie w tej samej pozie – ręce blisko ciała, lekko odsunięte; bez machania
 const POSES: Pose[] = ["rest", "rest", "rest"];
@@ -28,12 +27,12 @@ type MyRank = { rank: string; name: string; daysLeft: number; expiresAt: number;
  * Ranga gracza kupiona w sklepie (nick z profilu) – do „Ulepsz z VIP” (user 27.11: dopłata różnicy).
  * Serwer zna tylko rangi kupione w sklepie; wycena liczona jest jeszcze raz przy płatności.
  */
-function useMyRank(mode: string, enabled = true) {
+function useMyRank(mode: string) {
   const cart = useCart();
   const nick = cart.nick.trim();
   const [rank, setRank] = useState<MyRank | null>(null);
   useEffect(() => {
-    if (!enabled || !cart.ready || !isValidNick(nick)) return setRank(null);
+    if (!cart.ready || !isValidNick(nick)) return setRank(null);
     let alive = true;
     const t = setTimeout(() => {
       fetch(`/api/rangi?nick=${encodeURIComponent(nick)}`, { cache: "no-store" })
@@ -45,15 +44,14 @@ function useMyRank(mode: string, enabled = true) {
       alive = false;
       clearTimeout(t);
     };
-  }, [enabled, cart.ready, nick, mode]);
+  }, [cart.ready, nick, mode]);
   return rank;
 }
 
-/** items – te same karty dla przedmiotów z listą zawartości (user 30.11: kalendarze adwentowe), render zamiast postaci. */
-export function RankPlans({ mode, plans, items = false }: { mode: string; plans: RankPlan[]; items?: boolean }) {
+export function RankPlans({ mode, plans }: { mode: string; plans: RankPlan[] }) {
   const quickAdd = useQuickAdd(mode);
   const cart = useCart();
-  const mine = useMyRank(mode, !items);
+  const mine = useMyRank(mode);
   const hot = plans.length === 3 ? 1 : plans.length - 1;
 
   const addUpgrade = (e: React.MouseEvent<HTMLElement>, product: PublicProduct, key: string, price: number) => {
@@ -77,11 +75,11 @@ export function RankPlans({ mode, plans, items = false }: { mode: string; plans:
   return (
     <div className="plans-wrap">
       <div className="plans" data-count={plans.length}>
-        {plans.map(({ product, perks, href, accent }, i) => {
+        {plans.map(({ product, perks, href }, i) => {
           // rangi tylko na 30 dni (user 27.11) – jeden wariant, bez przełącznika
           const variant = product.variants[0];
           const { whole, cents, unit } = priceParts(variant.price, variant.label);
-          const color = accent ?? product.showcase?.color ?? "#fc4f60";
+          const color = product.showcase?.color ?? "#fc4f60";
           const key = product.slug.replace(/^ranga-/, "");
           const isMine = mine?.rank === key;
           const upgrade = mine?.upgrades[key];
@@ -96,12 +94,12 @@ export function RankPlans({ mode, plans, items = false }: { mode: string; plans:
               <header className="plan__head">
                 <Image src={product.render} alt="" width={128} height={128} sizes="64px" className="plan__icon" />
                 <h3 className="plan__name">
-                  <span>{items ? product.name.replace(/\s+adwentowy$/i, "") : product.name.replace(/^Ranga\s+/i, "")}</span>
+                  <span>{product.name.replace(/^Ranga\s+/i, "")}</span>
                 </h3>
                 {isMine ? (
                   <span className="plan__badge plan__badge--mine">Twoja · {mine!.daysLeft} dni</span>
                 ) : (
-                  !items && i === hot && <span className="plan__badge">Polecana</span>
+                  i === hot && <span className="plan__badge">Polecana</span>
                 )}
               </header>
               <p className="plan__price">
@@ -123,8 +121,7 @@ export function RankPlans({ mode, plans, items = false }: { mode: string; plans:
                 ))}
               </ul>
               <div className="plan__stage">
-                {items && <ItemArt src={product.render} fx="sparkle" color={color} sizes="300px" className="plan__item" />}
-                {!items && product.showcase && (
+                {product.showcase && (
                   <Character3D
                     skin={product.showcase.skin}
                     cape={product.showcase.cape}

@@ -73,6 +73,8 @@ export type Product = {
   game?: GameDelivery;
   /** Ukryty w sklepie (ustawiane w panelu) – nie da się go kupić. */
   hidden?: boolean;
+  /** Wartość zawartości w zł (kalendarze – pasek „Wartość kalendarza” na karcie). */
+  value?: number;
 };
 
 export type Mode = {
@@ -378,15 +380,11 @@ export const ccKalendarze: Product[] = [
     fx: "sparkle",
     tagline: "24 prezenty, jeden na każdy dzień do Wigilii.",
     description:
-      "Kalendarz adwentowy trybu CasinoCash. Od 1 do 24 grudnia codziennie otwierasz w grze jedno okienko z nagrodą (komenda /kalendarz). Spóźniony dzień odbierzesz później, nic nie przepada. Nagrody warte ponad 300 zł w tym sklepie.",
-    perks: [
-      "**Kosa Burzowa 5x5** już 1 grudnia",
-      "Ranga **SVIP** na 30 dni w Wigilię",
-      "**14** kluczy Epickich, **5** Dusz, **3** Kosmetyczne i **2** Vampira",
-      "**45** odłamków, **2** żetony, **3** vPLN i **Czapka Mikołaja**",
-    ],
+      "Kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie, odbierana w grze komendą /kalendarz. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu, nic nie przepada. Wartość nagród około 300 zł.",
+    value: 300,
+    perks: ["Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "W środku **kosa 5x5**, ranga **SVIP** i klucze"],
     game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_maly" },
-    variants: [{ id: "cc_kalendarz_maly", label: "24 dni", price: 50, command: "dcadmin kalendarz {nick} maly 1", broadcast: "Mały kalendarz adwentowy" }],
+    variants: [{ id: "cc_kalendarz_maly", label: "Kalendarz", price: 50, command: "dcadmin kalendarz {nick} maly 1", broadcast: "Mały kalendarz adwentowy" }],
   },
   {
     slug: "kalendarz-duzy",
@@ -398,16 +396,12 @@ export const ccKalendarze: Product[] = [
     fx: "sparkle",
     tagline: "Zamek Vampira pełen prezentów na cały grudzień.",
     description:
-      "Największy kalendarz adwentowy trybu CasinoCash. Od 1 do 24 grudnia codziennie otwierasz w grze jedno okienko (komenda /kalendarz), spóźnione dni odbierzesz później. Najmocniejsza kosa, ranga Vampir i klucze Vampira, razem ponad 600 zł wartości w tym sklepie.",
-    perks: [
-      "**Kosa Smocza 15x15** już 1 grudnia",
-      "Ranga **Vampir** na 30 dni w Wigilię",
-      "**7** kluczy Vampira, **5** Kosmetycznych, **7** Dusz i **16** Epickich",
-      "**80** odłamków, **6** żetonów, **5** vPLN, **Lodowe skrzydła** i **Płaszcz szronu**",
-    ],
+      "Największy kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie, odbierana w grze komendą /kalendarz. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Najmocniejsza kosa, ranga Vampir i klucze Vampira, wartość około 600 zł.",
+    value: 600,
+    perks: ["Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "W środku **kosa 15x15**, ranga **Vampir** i klucze Vampira"],
     highlight: true,
     game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_duzy" },
-    variants: [{ id: "cc_kalendarz_duzy", label: "24 dni", price: 100, command: "dcadmin kalendarz {nick} duzy 1", broadcast: "Duży kalendarz adwentowy" }],
+    variants: [{ id: "cc_kalendarz_duzy", label: "Kalendarz", price: 100, command: "dcadmin kalendarz {nick} duzy 1", broadcast: "Duży kalendarz adwentowy" }],
   },
 ];
 
