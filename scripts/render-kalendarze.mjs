@@ -67,49 +67,47 @@ function maly() {
   I.rect(15, 3, 16, 6, Y); I.set(15, 3, YL); I.rect(15, 6, 16, 6, YD);
   I.set(14, 7, Y); I.set(17, 7, Y); I.set(13, 8, YD); I.set(18, 8, YD);
   I.obrys("#2a0610");
-  // błysk
-  for (const [x, y, c] of [[28, 2, YL], [28, 1, S], [28, 3, S], [27, 2, S], [29, 2, S]]) if (!I.p[y][x]) I.set(x, y, c);
   return I;
 }
 
-// ================================================================== duży: zamek Vampira
+// ================================================================== duży: bogatsze pudełko (user 30.11: „w tym stylu, tylko bogatsza wersja”)
 
 function duzy() {
   const I = new Ikona();
-  const K = "#2e1836", KL = "#47284f", KD = "#1c0e22", D = "#a0182e", DL = "#d0263f", DD = "#6a0c1c", O = "#ffc24a", OL = "#fff1b8", OD = "#c97a1c", Y = "#ffc93c", YL = "#fff0a8", YD = "#b8761a", S = "#ffffff", SS = "#cfe6f5", FL = "#ff4258";
-  const mur = (x, y) => ((y % 3 === 0 && (x + (y % 6 === 0 ? 0 : 2)) % 4 === 0) ? KD : x <= 9 ? KL : K);
-  // wieże (po bokach) i główna bryła
-  I.rect(3, 12, 7, 28, (x, y) => (x === 3 ? KL : (y % 3 === 0 && x % 2 === 0) ? KD : K));
-  I.rect(24, 12, 28, 28, (x, y) => (x === 28 ? KD : (y % 3 === 0 && x % 2 === 1) ? KD : K));
-  I.rect(8, 12, 23, 28, mur);
-  // dachy wież: stożki z dachówek, śnieg na szczycie, flagi
-  for (const cx of [5, 26]) {
-    for (const [y, w] of [[5, 0], [6, 0], [7, 1], [8, 1], [9, 2], [10, 2], [11, 3]]) I.rect(cx - w, y, cx + w, y, (x) => (y <= 6 ? S : x < cx ? DL : x > cx ? DD : D));
-    I.set(cx, 4, S);
-    I.rect(cx, 1, cx, 3, YD);
-    I.rect(cx + 1, 1, cx + 2, 2, FL); I.set(cx + 2, 2, DD);
+  const B = "#8e1230", BL = "#c21d40", BD = "#5a0a1e", BDD = "#3a0613", G = "#2b9a52", GL = "#5fd68a", GD = "#17602f", R = "#e0243f", RL = "#ff6b7d", RD = "#8a0c20",
+    Y = "#ffc93c", YL = "#fff0a8", YD = "#b8761a", S = "#ffffff", SS = "#cfe6f5", H = "#1f7a3c", HL = "#3fbf68", J = "#ff3048";
+  // korpus: bordowy, szerszy i wyższy niż mały
+  I.rect(2, 12, 29, 29, (x, y) => (x <= 3 ? BL : x >= 28 || y >= 28 ? BD : B));
+  // złota wstęga przez środek (z góry na dół) i złote obrzeże dołu
+  I.rect(15, 12, 16, 29, (x) => (x === 15 ? YL : Y)); I.rect(17, 12, 17, 29, YD);
+  I.rect(2, 29, 29, 29, YD); I.rect(3, 28, 28, 28, Y);
+  // złote okucia z rubinami w rogach
+  for (const [x, y] of [[3, 13], [27, 13], [3, 26], [27, 26]]) { I.rect(x, y, x + 1, y + 1, Y); I.set(x, y, YL); I.set(x + 1, y + 1, J); }
+  // okienka: po 2×3 z każdej strony wstęgi; zielone i rubinowe na zmianę, jedno złote (Wigilia)
+  for (const [x0s, strona] of [[5, 0], [19, 1]]) for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+    const x0 = x0s + c * 5, y0 = 14 + r * 4, zielone = (r + c + strona) % 2 === 0, zlote = strona === 1 && r === 2 && c === 1;
+    I.rect(x0, y0, x0 + 3, y0 + 2, zlote ? Y : zielone ? G : R);
+    I.set(x0, y0, zlote ? YL : zielone ? GL : RL);
+    I.rect(x0 + 1, y0 + 2, x0 + 3, y0 + 2, zlote ? YD : zielone ? GD : RD);
+    I.set(x0 + 3, y0 + 1, zlote ? BDD : Y);
   }
-  // dach głównej bryły: schodki w śniegu i złota gwiazda
-  I.rect(7, 10, 24, 11, (x, y) => (y === 10 ? (hash(x, y) < 0.3 ? SS : S) : x < 12 ? DL : x > 20 ? DD : D));
-  I.rect(10, 8, 21, 9, (x, y) => (y === 8 ? S : x < 13 ? DL : x > 18 ? DD : D));
-  I.rect(13, 6, 18, 7, (x, y) => (y === 6 ? S : D));
-  I.rect(15, 2, 16, 5, Y); I.rect(14, 3, 17, 4, Y); I.set(15, 2, YL); I.set(15, 3, YL); I.set(16, 5, YD); I.set(17, 4, YD);
-  // okna: 4 kolumny × 2 rzędy w bryle, jedno krwawe (Wigilia), po dwa w wieżach
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
-    const x0 = 10 + c * 3, y0 = 13 + r * 4, krew = r === 0 && c === 2;
-    I.rect(x0, y0, x0 + 1, y0 + 2, krew ? FL : O);
-    I.set(x0, y0, krew ? "#ff8a9a" : OL);
-    I.rect(x0, y0 + 2, x0 + 1, y0 + 2, krew ? DD : OD);
+  // śnieg na wieczku (szerszy, więcej sopli)
+  I.rect(1, 9, 30, 11, (x, y) => (y === 11 && hash(x, y, 4) < 0.35 ? SS : S));
+  I.rect(2, 8, 29, 8, S);
+  for (const [x, d] of [[3, 2], [6, 1], [9, 2], [12, 1], [19, 2], [22, 1], [25, 2], [28, 1]]) I.rect(x, 12, x, 11 + d, d > 1 ? SS : S);
+  // ostrokrzew na śniegu: liście i czerwone jagody po obu stronach
+  for (const [x, f] of [[4, 1], [27, -1]]) {
+    I.rect(x, 9, x + f * 2, 9, H); I.set(x + f, 8, HL); I.set(x + f * 3, 10, H); I.set(x - f, 10, H);
+    I.set(x + f, 10, J); I.set(x + f * 2, 10, J); I.set(x + f, 11, RD);
   }
-  for (const x of [5, 26]) for (const y0 of [14, 19]) { I.rect(x, y0, x, y0 + 2, O); I.set(x, y0, OL); }
-  // brama: łuk ze złotą obwódką, czerwone wrota
-  I.rect(14, 23, 17, 28, D); I.rect(14, 23, 14, 28, DL); I.rect(15, 22, 16, 22, D);
-  I.set(13, 24, Y); I.rect(13, 25, 13, 28, YD); I.set(18, 24, Y); I.rect(18, 25, 18, 28, YD); I.set(14, 22, Y); I.set(17, 22, Y); I.rect(15, 21, 16, 21, Y);
-  I.rect(15, 23, 16, 28, (x, y) => (x === 15 ? DD : D)); I.set(16, 26, Y);
-  // śnieg przy ziemi
-  I.rect(3, 29, 28, 29, (x) => (hash(x, 29) < 0.4 ? SS : S));
-  I.obrys("#0d0610");
-  for (const [x, y, c] of [[2, 2, YL], [2, 1, S], [2, 3, S], [1, 2, S], [3, 2, S]]) if (!I.p[y][x]) I.set(x, y, c);
+  // duża kokarda: dwie szerokie pętle przy węźle, węzeł z rubinem, końce wstęgi rozchodzą się po śniegu
+  I.ell(10.5, 4.5, 4.3, 2.9, (x, y) => (y <= 2 ? YL : y >= 6 ? YD : Y));
+  I.ell(21.5, 4.5, 4.3, 2.9, (x, y) => (y <= 2 ? YL : y >= 6 ? YD : Y));
+  I.rect(8, 4, 10, 4, YD); I.rect(21, 4, 23, 4, YD);                                   // wnętrze pętli
+  I.rect(14, 2, 17, 6, Y); I.rect(14, 2, 17, 2, YL); I.rect(14, 3, 14, 6, YD); I.rect(17, 3, 17, 6, YD);
+  I.rect(15, 3, 16, 5, J); I.set(15, 3, RL); I.set(16, 5, RD);
+  I.set(13, 7, Y); I.set(12, 8, YD); I.set(18, 7, Y); I.set(19, 8, YD); I.set(14, 7, YD); I.set(17, 7, YD);
+  I.obrys("#1c0410");
   return I;
 }
 
