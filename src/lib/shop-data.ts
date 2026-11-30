@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { modes as defaultModes, skypvpSoonMode, survivalMode, type Mode, type Product } from "@/data/shop";
+import { ccKalendarze, modes as defaultModes, skypvpSoonMode, survivalMode, type Mode, type Product } from "@/data/shop";
 import { getStore, type SavedCatalog } from "@/lib/store";
 import { trybZAdresu } from "@/lib/tryb-url";
 
@@ -34,7 +34,7 @@ export async function saveModes(modes: Mode[]) {
 /** Zapis z panelu → lista trybów (obsługuje też starszy zapis „tryb → produkty”). */
 export function modesFrom(saved: SavedCatalog | null): Mode[] {
   if (!saved) return defaultModes;
-  if (Array.isArray((saved as { modes?: unknown }).modes)) return bezMyslnikow(noweCeny(odlamkiNaSztuki(naCasinoCash(skinyRang(tylko30Dni(rangiOdRazu(withSkyPvP(withSurvival(withCoinCash((saved as { modes: Mode[] }).modes))))))))));
+  if (Array.isArray((saved as { modes?: unknown }).modes)) return bezMyslnikow(zKalendarzami(noweCeny(odlamkiNaSztuki(naCasinoCash(skinyRang(tylko30Dni(rangiOdRazu(withSkyPvP(withSurvival(withCoinCash((saved as { modes: Mode[] }).modes)))))))))));
   const old = saved as Record<string, Product[]>;
   return defaultModes.map((m) => (old[m.slug] ? { ...m, products: old[m.slug] } : m));
 }
@@ -227,3 +227,16 @@ function bezMyslnikow(modes: Mode[]): Mode[] {
     })),
   }));
 }
+
+/**
+ * User 30.11: kalendarze adwentowe. Katalog zapisany w panelu ich nie zna – dopisujemy je na początek CasinoCash
+ * (po zapisie w panelu są już w bazie i ta funkcja nic nie robi; ukryte w panelu zostają ukryte).
+ */
+function zKalendarzami(modes: Mode[]): Mode[] {
+  return modes.map((m) => {
+    if (m.slug !== "coincash") return m;
+    const brak = ccKalendarze.filter((k) => !m.products.some((p) => p.slug === k.slug));
+    return brak.length ? { ...m, products: [...brak, ...m.products] } : m;
+  });
+}
+

@@ -185,6 +185,8 @@ export function ModePicker({ modes }: { modes: PickerMode[] }) {
           </div>
         ) : category.id === "rangi" ? (
           <RankPlans key={`${mode.slug}-rangi`} mode={mode.slug} plans={category.items.map(({ product, perks, href }) => ({ product, perks, href }))} />
+        ) : category.id === "kalendarze" ? (
+          <RankPlans key={`${mode.slug}-kalendarze`} mode={mode.slug} items plans={category.items.map(({ product, perks, href, accent }) => ({ product, perks, href, accent }))} />
         ) : (
           <div className="offers" key={`${mode.slug}-${category.id}`}>
             {category.items.map((it, i) => (

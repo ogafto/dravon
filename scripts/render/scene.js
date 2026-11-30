@@ -1435,6 +1435,9 @@ const ITEMS = {
   "cc-klucz-pety": async () => packShot("klucz_trumny_pety", { yaw: 0, pitch: 0 }),
   "cc-klucz-epicka": async () => packShot("klucz_trumny_epicka", { yaw: 0, pitch: 0 }),
   "cc-odlamek": async () => packShot("odlamek", { yaw: 0, pitch: 0 }),
+  // user 30.11: kalendarze adwentowe (scripts/render-kalendarze.mjs)
+  "cc-kalendarz-maly": async () => packShot("kalendarz_maly", { yaw: 0, pitch: 0 }),
+  "cc-kalendarz-duzy": async () => packShot("kalendarz_duzy", { yaw: 0, pitch: 0 }),
 };
 
 /** Modele do resource packa Minecraft (Java): nazwa → { model, texture } */

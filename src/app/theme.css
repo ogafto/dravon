@@ -785,6 +785,14 @@ html.is-scrolled .bar {
   height: 340px;
   margin: auto calc(var(--pad) * -1) 0;
 }
+/* kalendarze adwentowe (user 30.11): render przedmiotu zamiast postaci */
+.plan__item {
+  position: absolute !important;
+  left: calc(50% - 105px);
+  top: 8px;
+  width: 210px !important;
+  height: 210px !important;
+}
 .plan__char {
   position: absolute;
   left: 0;

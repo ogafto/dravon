@@ -7,6 +7,7 @@ import { trybUrl } from "@/lib/tryb-url";
 
 /** Ikonki kategorii (rendery przedmiotów z gry). */
 export const CAT_RENDER: Record<CategoryId, string> = {
+  kalendarze: asset("/renders/cc-kalendarz-maly.png"),
   rangi: asset("/renders/rank-vip.png"),
   kosy: "/ikony/kosa_5.png",
   klucze: asset("/renders/cc-klucz-epicka.png"),

@@ -16,7 +16,7 @@ import { asset } from "@/lib/asset";
  * - Ceny są liczone na serwerze z tego pliku – klient nie może ich podmienić.
  */
 
-export type CategoryId = "rangi" | "kosy" | "klucze" | "pakiety" | "inne";
+export type CategoryId = "kalendarze" | "rangi" | "kosy" | "klucze" | "pakiety" | "inne";
 
 export type Category = {
   id: CategoryId;
@@ -88,6 +88,8 @@ export type Mode = {
 };
 
 export const categories: Category[] = [
+  // user 30.11: kalendarze adwentowe na grudzień (pierwsze w sklepie trybu)
+  { id: "kalendarze", name: "Kalendarze", icon: "chest", description: "Prezent na każdy dzień grudnia" },
   { id: "rangi", name: "Rangi", icon: "crown", description: "Prestiż i przywileje na serwerze" },
   { id: "kosy", name: "Kosy", icon: "sword", description: "Koszą całe pola jednym zamachem" },
   { id: "klucze", name: "Klucze", icon: "key", description: "Otwieraj skrzynie z nagrodami" },
@@ -360,6 +362,55 @@ const ccKlucze: Product[] = KLUCZE.map(([crate, slug, key, name, price, what, ac
   variants: [{ id: `cc_klucz_${slug}`, label: "1 szt.", price, command: `dcadmin klucz {nick} ${crate} {qty}`, broadcast: `${key} (x{qty})` }],
 }));
 
+/**
+ * Kalendarze adwentowe (user 30.11): mały 50 zł, duży 100 zł. Kupiony kalendarz zapisuje się na koncie gracza, w grze
+ * /kalendarz – od 1 do 24 grudnia jedno okienko dziennie (zaległe można odebrać później). Nagrody: AftoCore
+ * casinocash/config.yml → kalendarze.lista; wartość liczona po cenach tego sklepu (mały ponad 300 zł, duży ponad 600 zł).
+ */
+export const ccKalendarze: Product[] = [
+  {
+    slug: "kalendarz-maly",
+    name: "Mały kalendarz adwentowy",
+    accent: "#ff4258",
+    category: "kalendarze",
+    image: asset("/renders/cc-kalendarz-maly.png"),
+    render: asset("/renders/cc-kalendarz-maly.png"),
+    fx: "sparkle",
+    tagline: "24 prezenty, jeden na każdy dzień do Wigilii.",
+    description:
+      "Kalendarz adwentowy trybu CasinoCash. Od 1 do 24 grudnia codziennie otwierasz w grze jedno okienko z nagrodą (komenda /kalendarz). Spóźniony dzień odbierzesz później, nic nie przepada. Nagrody warte ponad 300 zł w tym sklepie.",
+    perks: [
+      "**Kosa Burzowa 5x5** już 1 grudnia",
+      "Ranga **SVIP** na 30 dni w Wigilię",
+      "**14** kluczy Epickich, **5** Dusz, **3** Kosmetyczne i **2** Vampira",
+      "**45** odłamków, **2** żetony, **3** vPLN i **Czapka Mikołaja**",
+    ],
+    game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_maly" },
+    variants: [{ id: "cc_kalendarz_maly", label: "24 dni", price: 50, command: "dcadmin kalendarz {nick} maly 1", broadcast: "Mały kalendarz adwentowy" }],
+  },
+  {
+    slug: "kalendarz-duzy",
+    name: "Duży kalendarz adwentowy",
+    accent: "#ffc93c",
+    category: "kalendarze",
+    image: asset("/renders/cc-kalendarz-duzy.png"),
+    render: asset("/renders/cc-kalendarz-duzy.png"),
+    fx: "sparkle",
+    tagline: "Zamek Vampira pełen prezentów na cały grudzień.",
+    description:
+      "Największy kalendarz adwentowy trybu CasinoCash. Od 1 do 24 grudnia codziennie otwierasz w grze jedno okienko (komenda /kalendarz), spóźnione dni odbierzesz później. Najmocniejsza kosa, ranga Vampir i klucze Vampira, razem ponad 600 zł wartości w tym sklepie.",
+    perks: [
+      "**Kosa Smocza 15x15** już 1 grudnia",
+      "Ranga **Vampir** na 30 dni w Wigilię",
+      "**7** kluczy Vampira, **5** Kosmetycznych, **7** Dusz i **16** Epickich",
+      "**80** odłamków, **6** żetonów, **5** vPLN, **Lodowe skrzydła** i **Płaszcz szronu**",
+    ],
+    highlight: true,
+    game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_duzy" },
+    variants: [{ id: "cc_kalendarz_duzy", label: "24 dni", price: 100, command: "dcadmin kalendarz {nick} duzy 1", broadcast: "Duży kalendarz adwentowy" }],
+  },
+];
+
 /** Dawny tryb SkyPvP – zdjęty ze strony 7.11 (CasinoCash), zostaje jako wzór produktów. */
 export const skypvpMode: Mode = {
   slug: "skypvp",
@@ -375,6 +426,7 @@ export const skypvpMode: Mode = {
 };
 
 const coincashProducts: Product[] = [
+  ...ccKalendarze,
   ccRank("vip", "Ranga VIP", "VIP", 10, 30, {
     tagline: "Wygodne komendy i teleporty bez czekania.",
     description: "Pierwszy krok wyżej w trybie CasinoCash. Dostajesz voucher rangi do skrytki /isodbierz, używasz go w grze i ranga wchodzi od razu.",
