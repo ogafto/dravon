@@ -793,6 +793,9 @@ html.is-scrolled .bar {
   width: 210px !important;
   height: 210px !important;
 }
+.plan__item img {
+  image-rendering: pixelated;
+}
 .plan__char {
   position: absolute;
   left: 0;
