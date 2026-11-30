@@ -111,23 +111,81 @@ function duzy() {
   return I;
 }
 
+// ================================================================== średni: zielone pudełko z czerwoną wstęgą (user 30.11)
+
+function sredni() {
+  const I = new Ikona();
+  const G = "#1f8a46", GL = "#3fc46e", GD = "#125c2d", R = "#d81b34", RL = "#ff5a6e", RD = "#8a0c20", Y = "#ffc93c", YL = "#fff0a8", YD = "#b8761a",
+    S = "#ffffff", SS = "#cfe6f5", W = "#f4f1ea";
+  I.rect(3, 11, 28, 28, (x, y) => (x <= 4 ? GL : x >= 27 || y >= 27 ? GD : G));
+  // czerwona wstęga przez środek i złote obrzeże dołu
+  I.rect(15, 11, 16, 28, (x) => (x === 15 ? RL : R)); I.rect(17, 11, 17, 28, RD);
+  I.rect(3, 28, 28, 28, YD); I.rect(4, 27, 27, 27, Y);
+  // okienka: po 2×3 z każdej strony – złote i białe (śnieżne) na zmianę, jedno czerwone (Wigilia)
+  for (const [x0s, strona] of [[5, 0], [19, 1]]) for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+    const x0 = x0s + c * 5, y0 = 14 + r * 4, zlote = (r + c + strona) % 2 === 0, wigilia = strona === 0 && r === 2 && c === 0;
+    I.rect(x0, y0, x0 + 3, y0 + 2, wigilia ? R : zlote ? Y : W);
+    I.set(x0, y0, wigilia ? RL : zlote ? YL : S);
+    I.rect(x0 + 1, y0 + 2, x0 + 3, y0 + 2, wigilia ? RD : zlote ? YD : SS);
+    I.set(x0 + 3, y0 + 1, wigilia ? Y : zlote ? RD : G);
+  }
+  // śnieg na wieczku
+  I.rect(2, 8, 29, 10, (x, y) => (y === 10 && hash(x, y, 7) < 0.35 ? SS : S));
+  I.rect(3, 7, 28, 7, S);
+  for (const [x, d] of [[4, 2], [8, 1], [11, 2], [20, 1], [24, 2], [27, 1]]) I.rect(x, 11, x, 10 + d, d > 1 ? SS : S);
+  // czerwona kokarda ze złotym węzłem
+  I.ell(10.5, 4.5, 4, 2.8, (x, y) => (y <= 2 ? RL : y >= 6 ? RD : R));
+  I.ell(21.5, 4.5, 4, 2.8, (x, y) => (y <= 2 ? RL : y >= 6 ? RD : R));
+  I.rect(8, 4, 10, 4, RD); I.rect(21, 4, 23, 4, RD);
+  I.rect(14, 2, 17, 6, Y); I.rect(14, 2, 17, 2, YL); I.rect(14, 3, 14, 6, YD); I.rect(17, 3, 17, 6, YD);
+  I.set(13, 7, R); I.set(12, 8, RD); I.set(18, 7, R); I.set(19, 8, RD); I.set(14, 7, RD); I.set(17, 7, RD);
+  I.obrys("#0c2a14");
+  return I;
+}
+
+// ================================================================== czek na dolarki (user 30.11)
+
+function czek() {
+  const I = new Ikona();
+  const P = "#f3ecd6", PS = "#d9cfae", PD = "#b9ad86", G = "#2fae5a", GD = "#1a6b36", GL = "#7ee8a0", R = "#d81b34", RL = "#ff6b7d", Y = "#ffc93c", YD = "#b8761a", K = "#3a3226";
+  // papier czeku (lekko pochylony prostokąt z zielonym paskiem i ząbkiem po lewej)
+  I.rect(2, 8, 29, 23, (x, y) => (y === 8 ? "#fffaf0" : y >= 22 ? PS : P));
+  I.rect(2, 8, 2, 23, PD);
+  for (let y = 9; y <= 22; y += 2) I.set(3, y, PD);                                     // perforacja
+  I.rect(4, 9, 29, 11, (x) => (x % 2 ? G : GD)); I.rect(4, 9, 29, 9, GL);
+  // linie tekstu i kwota
+  I.rect(6, 14, 15, 14, PD); I.rect(6, 17, 13, 17, PD); I.rect(6, 20, 17, 20, PD);
+  // pieczęć Dravona: czerwony krąg z $
+  I.ell(23.5, 18, 4.2, 4.2, (x, y) => (y <= 15 ? RL : R));
+  const DOL = ["..#..", ".###.", "#.#..", ".###.", "..#.#", ".###.", "..#.."];
+  DOL.forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") I.set(21 + i, 14 + j, "#fff6e0"); }));
+  // podpis
+  I.set(7, 21, K); I.set(8, 20, K); I.set(9, 21, K); I.set(10, 20, K); I.set(11, 21, K);
+  I.obrys("#2a2416");
+  // złota moneta w rogu
+  I.ell(6, 6, 3.2, 3.2, (x, y) => (y <= 4 ? "#fff0a8" : Y)); I.set(6, 6, YD); I.set(6, 5, YD);
+  I.obrys("#2a2416");
+  return I;
+}
+
 await mkdir(TEX, { recursive: true }); await mkdir(MOD, { recursive: true }); await mkdir(ITEMS, { recursive: true });
 const RENDERS = join(ROOT, "public", "renders"), MANIFEST = join(ROOT, "src", "data", "renders.json");
 const manifest = JSON.parse(await readFile(MANIFEST, "utf8"));
 const podglad = [];
-for (const [nazwa, ikona, strona] of [["kalendarz_maly", maly(), "cc-kalendarz-maly"], ["kalendarz_duzy", duzy(), "cc-kalendarz-duzy"]]) {
+for (const [nazwa, ikona, strona] of [["kalendarz_maly", maly(), "cc-kalendarz-maly"], ["kalendarz_sredni", sredni(), "cc-kalendarz-sredni"], ["kalendarz_duzy", duzy(), "cc-kalendarz-duzy"], ["czek", czek(), null]]) {
   const raw = { raw: { width: N, height: N, channels: 4 } };
   await sharp(ikona.buf(), raw).png().toFile(join(TEX, nazwa + ".png"));
   await writeFile(join(MOD, nazwa + ".json"), JSON.stringify({ parent: "minecraft:item/generated", textures: { layer0: `dravon:item/${nazwa}` } }, null, 1));
   await writeFile(join(ITEMS, nazwa + ".json"), JSON.stringify({ model: { type: "minecraft:model", model: "dravon:item/" + nazwa } }, null, 1));
   const duza = await sharp(ikona.buf(), raw).resize(512, 512, { kernel: "nearest" }).png().toBuffer();
+  podglad.push(duza);
+  if (!strona) continue;
   await writeFile(join(RENDERS, strona + ".png"), duza);
   manifest[`/renders/${strona}.png`] = createHash("sha1").update(duza).digest("hex").slice(0, 10);
-  podglad.push(duza);
 }
 await writeFile(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2) + "\n");
 if (process.argv[2]) {
-  await sharp({ create: { width: 1064, height: 532, channels: 4, background: "#2a2a2e" } })
+  await sharp({ create: { width: 10 + podglad.length * 532, height: 532, channels: 4, background: "#2a2a2e" } })
     .composite(podglad.map((b, i) => ({ input: b, left: 10 + i * 532, top: 10 }))).png().toFile(process.argv[2]);
 }
 console.log("kalendarze 2D: mały, duży");

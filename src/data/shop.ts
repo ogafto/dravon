@@ -385,6 +385,21 @@ export const ccKalendarze: Product[] = [
     variants: [{ id: "cc_kalendarz_maly", label: "Kalendarz", price: 50, command: "dcadmin kalendarz {nick} maly 1", broadcast: "Mały kalendarz adwentowy" }],
   },
   {
+    slug: "kalendarz-sredni",
+    name: "Średni kalendarz adwentowy",
+    accent: "#5ee07a",
+    category: "kalendarze",
+    image: asset("/renders/cc-kalendarz-sredni.png"),
+    render: asset("/renders/cc-kalendarz-sredni.png"),
+    fx: "sparkle",
+    tagline: "Złoty środek: więcej prezentów na każdy dzień.",
+    description:
+      "Średni kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie. Kalendarz dostajesz w grze do ręki i otwierasz go prawym przyciskiem myszy. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Wartość nagród około 450 zł.",
+    perks: ["Wartość nagród około **450 zł**", "Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "Kalendarz dostajesz **do ręki**, otwierasz go **PPM**"],
+    game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_sredni" },
+    variants: [{ id: "cc_kalendarz_sredni", label: "Kalendarz", price: 75, command: "dcadmin kalendarz {nick} sredni 1", broadcast: "Średni kalendarz adwentowy" }],
+  },
+  {
     slug: "kalendarz-duzy",
     name: "Duży kalendarz adwentowy",
     accent: "#ffc93c",
