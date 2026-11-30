@@ -7,7 +7,6 @@ import { PixelIcon } from "../PixelIcon";
 import { useServerStatus } from "../ServerStatus";
 import { OfferCard } from "../shop/OfferCard";
 import { RankPlans } from "../shop/RankPlans";
-import { CalendarCards } from "../shop/CalendarCards";
 
 /** Gracze trybu z paska proxy: „2 z 500” (wybrany tryb także z paskiem zapełnienia); tryb „Wkrótce” – plakietka. */
 function Online({ mode, full }: { mode: PickerMode; full: boolean }) {
@@ -38,7 +37,7 @@ function Online({ mode, full }: { mode: PickerMode; full: boolean }) {
   );
 }
 
-/** Zakładki kategorii z czerwonym podświetleniem, które przesuwa się do wybranej zakładki. */
+/** Zakładki kategorii z czerwonym podświetleniem (przewijają do kategorii; podświetla się ta, którą widać). */
 function Tabs({ items, active, onPick }: { items: PickerMode["categories"]; active?: string; onPick: (id: string) => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -100,6 +99,25 @@ export function ModePicker({ modes }: { modes: PickerMode[] }) {
     setActive(i);
     setTab(null);
   };
+
+  // user 30.11: wszystkie kategorie trybu jedna pod drugą – zakładka przewija do kategorii, podświetla się widoczna
+  const jump = (id: string) => {
+    setTab(id);
+    document.getElementById(`kat-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  useEffect(() => {
+    const secs = mode.categories.map((c) => document.getElementById(`kat-${c.id}`)).filter((x): x is HTMLElement => !!x);
+    if (!secs.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setTab(hit.target.id.slice(4));
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    secs.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, [mode]);
 
   // „Sklep” w pasku: wybór trybu z listy – zaznacza tryb i przewija do wyboru (zdarzenie albo adres /#tryb-slug)
   useEffect(() => {
@@ -174,7 +192,7 @@ export function ModePicker({ modes }: { modes: PickerMode[] }) {
               {mode.name}
             </span>
           </h2>
-          {mode.categories.length > 1 && <Tabs items={mode.categories} active={category?.id} onPick={setTab} />}
+          {mode.categories.length > 1 && <Tabs items={mode.categories} active={category?.id} onPick={jump} />}
         </header>
 
         {!category ? (
@@ -184,25 +202,46 @@ export function ModePicker({ modes }: { modes: PickerMode[] }) {
               <strong>{mode.name}</strong> jest w przygotowaniu. Sklep otworzymy razem ze startem trybu, ogłosimy go na Discordzie.
             </p>
           </div>
-        ) : category.id === "rangi" ? (
-          <RankPlans key={`${mode.slug}-rangi`} mode={mode.slug} plans={category.items.map(({ product, perks, href }) => ({ product, perks, href }))} />
-        ) : category.id === "kalendarze" ? (
-          <CalendarCards key={`${mode.slug}-kalendarze`} mode={mode.slug} items={category.items} />
         ) : (
-          <div className="offers" key={`${mode.slug}-${category.id}`}>
-            {category.items.map((it, i) => (
-              <OfferCard
-                key={it.product.slug}
-                mode={mode.slug}
-                product={it.product}
-                href={it.href}
-                accent={it.accent}
-                hot={it.hot}
-                tier={it.tier}
-                index={i}
-              />
-            ))}
-          </div>
+          mode.categories.map((c) => (
+            <section key={`${mode.slug}-${c.id}`} id={`kat-${c.id}`} className="shelf__sec">
+              {mode.categories.length > 1 && (
+                <h3 className="shelf__cat">
+                  <Image
+                    src={c.render}
+                    alt=""
+                    width={64}
+                    height={64}
+                    unoptimized={c.render.startsWith("/ikony/")}
+                    className={`shelf__cat-img ${c.render.startsWith("/ikony/") || c.id === "kalendarze" ? "is-px" : ""}`}
+                  />
+                  {c.name}
+                </h3>
+              )}
+              {c.id === "rangi" || c.id === "kalendarze" ? (
+                <RankPlans
+                  mode={mode.slug}
+                  items={c.id === "kalendarze"}
+                  plans={c.items.map(({ product, perks, href, accent }) => ({ product, perks, href, accent }))}
+                />
+              ) : (
+                <div className="offers">
+                  {c.items.map((it, i) => (
+                    <OfferCard
+                      key={it.product.slug}
+                      mode={mode.slug}
+                      product={it.product}
+                      href={it.href}
+                      accent={it.accent}
+                      hot={it.hot}
+                      tier={it.tier}
+                      index={i}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          ))
         )}
       </div>
     </>

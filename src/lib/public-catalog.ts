@@ -13,7 +13,6 @@ export type PublicProduct = {
   tagline: string;
   stack?: { max: number };
   showcase?: Product["showcase"];
-  value?: number;
   variants: PublicVariant[];
 };
 
@@ -28,7 +27,6 @@ export const toPublicProduct = (p: Product): PublicProduct => ({
   tagline: p.tagline,
   stack: p.stack,
   showcase: p.showcase,
-  value: p.value,
   variants: p.variants.map(({ id, label, price, badge }) => ({ id, label, price, badge })),
 });
 
