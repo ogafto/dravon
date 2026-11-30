@@ -363,8 +363,8 @@ const ccKlucze: Product[] = KLUCZE.map(([crate, slug, key, name, price, what, ac
 }));
 
 /**
- * Kalendarze adwentowe (user 30.11): mały 50 zł, duży 100 zł. Kupiony kalendarz zapisuje się na koncie gracza, w grze
- * /kalendarz – od 1 do 24 grudnia jedno okienko dziennie (zaległe można odebrać później). Nagrody: AftoCore
+ * Kalendarze adwentowe (user 30.11): mały 50 zł, duży 100 zł. Gracz dostaje kalendarz jako przedmiot do ręki (PPM – okno),
+ * od 1 do 24 grudnia jedno okienko dziennie, ranga w Wigilię jako voucher (zaległe można odebrać później). Nagrody: AftoCore
  * casinocash/config.yml → kalendarze.lista; wartość liczona po cenach tego sklepu (mały ponad 300 zł, duży ponad 600 zł).
  */
 export const ccKalendarze: Product[] = [
@@ -378,9 +378,9 @@ export const ccKalendarze: Product[] = [
     fx: "sparkle",
     tagline: "24 prezenty, jeden na każdy dzień do Wigilii.",
     description:
-      "Kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie, odbierana w grze komendą /kalendarz. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Wartość nagród około 300 zł.",
+      "Kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie. Kalendarz dostajesz w grze do ręki i otwierasz go prawym przyciskiem myszy. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Wartość nagród około 300 zł.",
     // user 30.11: bez wypisywania zawartości – wartość, jedna nagroda dziennie, zaległe dni od razu
-    perks: ["Wartość nagród około **300 zł**", "Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "Odbierasz w grze: **/kalendarz**"],
+    perks: ["Wartość nagród około **300 zł**", "Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "Kalendarz dostajesz **do ręki**, otwierasz go **PPM**"],
     game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_maly" },
     variants: [{ id: "cc_kalendarz_maly", label: "Kalendarz", price: 50, command: "dcadmin kalendarz {nick} maly 1", broadcast: "Mały kalendarz adwentowy" }],
   },
@@ -394,8 +394,8 @@ export const ccKalendarze: Product[] = [
     fx: "sparkle",
     tagline: "Zamek Vampira pełen prezentów na cały grudzień.",
     description:
-      "Największy kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie, odbierana w grze komendą /kalendarz. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Wartość nagród około 600 zł.",
-    perks: ["Wartość nagród około **600 zł**", "Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "Odbierasz w grze: **/kalendarz**"],
+      "Największy kalendarz adwentowy trybu CasinoCash: od 1 do 24 grudnia jedna nagroda dziennie. Kalendarz dostajesz w grze do ręki i otwierasz go prawym przyciskiem myszy. Kupisz go później? Wszystkie zaległe dni odbierzesz od razu. Wartość nagród około 600 zł.",
+    perks: ["Wartość nagród około **600 zł**", "Jedna nagroda **dziennie**, od **1** do **24** grudnia", "Kupisz później? Zaległe dni **odbierzesz od razu**", "Kalendarz dostajesz **do ręki**, otwierasz go **PPM**"],
     highlight: true,
     game: { delivery: "stash", icon: "PAPER", model: "dravon:kalendarz_duzy" },
     variants: [{ id: "cc_kalendarz_duzy", label: "Kalendarz", price: 100, command: "dcadmin kalendarz {nick} duzy 1", broadcast: "Duży kalendarz adwentowy" }],
